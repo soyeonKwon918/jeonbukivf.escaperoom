@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>방탈출 게임</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111827;
+      color: #e5e7eb;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      padding: 24px 20px 28px;
+      background: #020617;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+      border: 1px solid #1f2937;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    .stage {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .stage.active {
+      display: block;
+    }
+
+    .stage-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .stage-desc {
+      font-size: 13px;
+      color: #d1d5db;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    label {
+      font-size: 12px;
+      color: #9ca3af;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #374151;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 1px rgba(99,102,241,0.4);
+    }
+
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #4f46e5;
+      color: #e5e7eb;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    .message {
+      margin-top: 8px;
+      font-size: 12px;
+      min-height: 16px;
+    }
+
+    .message.error { color: #f97373; }
+    .message.success { color: #4ade80; }
+
+    .final-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #d1d5db;
+      margin-top: 6px;
+      white-space: pre-line;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 방탈출 게임</h1>
+    <div class="subtitle">정답을 입력하면 다음 방으로 넘어갈 수 있습니다.</div>
+
+    <!-- ✅ 1단계 -->
+    <div class="stage active" id="stage1" data-answer="315">
+      <div class="stage-title">1단계. 비밀번호 자물쇠</div>
+      <div class="stage-desc">
+책상 위에 작은 쪽지가 놓여 있다.
+
+“어제(3), 오늘(1), 내일(5)
+  숫자를 이어 쓰면 문이 열린다.”
+
+자물쇠에 입력할 숫자를 적어라.
+      </div>
+
+      <label for="answer1">정답 입력</label>
+      <input type="text" id="answer1" placeholder="예: 315" autocomplete="off" />
+      <button onclick="checkAnswer('stage1','answer1','stage2','msg1')">문 열기</button>
+      <div class="message" id="msg1"></div>
+    </div>
+
+    <!-- ✅ 2단계 -->
+    <div class="stage" id="stage2" data-answer="노트">
+      <div class="stage-title">2단계. 물건 이름</div>
+      <div class="stage-desc">
+방 한가운데 책상이 있고, 위에는 펜과 공책이 놓여 있다.
+벽에는 이렇게 적혀 있다.
+
+“당신이 공부할 때 가장 많이 쓰는 물건의 이름을 입력하라.”
+
+*한글로 두 글자*
+      </div>
+
+      <label for="answer2">정답 (예: 연필, 노트)</label>
+      <input type="text" id="answer2" placeholder="정답을 입력하세요" autocomplete="off" />
+      <button onclick="checkAnswer('stage2','answer2','stage3','msg2')">다음 방으로</button>
+      <div class="message" id="msg2"></div>
+    </div>
+
+    <!-- ✅ 3단계 -->
+    <div class="stage" id="stage3" data-answer="아멘">
+      <div class="stage-title">3단계. 마지막 암호</div>
+      <div class="stage-desc">
+마지막 문 앞 벽에 액자가 하나 걸려 있고,
+그 아래에 작은 메모가 붙어 있다.
+
+“기도의 끝, 찬양의 끝마다
+입 밖으로 나오는 한마디.”
+
+이 단어를 입력하면 방을 나갈 수 있다.
+      </div>
+
+      <label for="answer3">정답 (한글)</label>
+      <input type="text" id="answer3" placeholder="정답을 입력하세요" autocomplete="off" />
+      <button onclick="checkAnswer('stage3','answer3','final','msg3')">탈출하기</button>
+      <div class="message" id="msg3"></div>
+    </div>
+
+    <!-- ✅ 탈출 성공 화면 -->
+    <div class="stage" id="final">
+      <div class="stage-title">🎉 탈출 성공!</div>
+      <div class="final-text">
+당신은 모든 퍼즐을 풀고 방을 무사히 탈출했습니다.
+
+이제 이 페이지의 텍스트와 문제, 정답을 바꿔서
+당신만의 방탈출 스토리로 꾸며 보세요 :)
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 공통 정답 체크 함수
+    function checkAnswer(stageId, inputId, nextStageId, msgId) {
+      const stage = document.getElementById(stageId);
+      const input = document.getElementById(inputId);
+      const msg = document.getElementById(msgId);
+      const correct = (stage.dataset.answer || "").trim().toLowerCase();
+      const user = (input.value || "").trim().toLowerCase();
+
+      if (!user) {
+        msg.textContent = "정답을 입력해 주세요.";
+        msg.className = "message error";
+        return;
+      }
+
+      if (user === correct) {
+        msg.textContent = "정답입니다!";
+        msg.className = "message success";
+
+        setTimeout(() => {
+          // 현재 단계 숨기기
+          stage.classList.remove("active");
+          // 다음 단계 보여주기
+          const next = document.getElementById(nextStageId);
+          if (next) {
+            next.classList.add("active");
+          }
+          // 입력창 비우기
+          input.value = "";
+          msg.textContent = "";
+        }, 600);
+      } else {
+        msg.textContent = "틀렸습니다. 다시 시도해 주세요.";
+        msg.className = "message error";
+      }
+    }
+  </script>
+</body>
+</html>
